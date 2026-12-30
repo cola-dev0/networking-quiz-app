@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A beginner-friendly Networking Quiz Web Application covering Networking Fundamentals, the OSI Model, IP Addressing, TCP and UDP, and DNS and HTTP."
+    />
+    <title>NetQuiz — Beginner-Friendly Networking Quiz App</title>
+
+    <!-- Stylesheets split by responsibility for clarity -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky navigation header -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="#home" aria-label="NetQuiz Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="5" r="2.2"></circle>
+              <circle cx="5" cy="18" r="2.2"></circle>
+              <circle cx="19" cy="18" r="2.2"></circle>
+              <line x1="10.8" y1="7" x2="6.2" y2="16"></line>
+              <line x1="13.2" y1="7" x2="17.8" y2="16"></line>
+              <line x1="7.2" y1="18" x2="16.8" y2="18"></line>
+            </svg>
+          </span>
+          <span>Net<span class="brand-accent">Quiz</span></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Open navigation menu"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="#home">Home</a>
+          <a class="nav-link" href="#categories">Categories</a>
+          <a class="nav-link" href="#how-it-works">How It Works</a>
+          <a class="btn btn-primary btn-sm nav-cta" href="#categories">
+            Choose a Topic
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div id="home-view">
+      <!-- Hero section introducing the application -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Beginner-Friendly &bull; Interactive Quizzes</span>
+            </div>
+
+            <h1 class="hero-title">
+              Master Computer Networking,
+              <span class="hero-title-gradient">One Quiz at a Time.</span>
+            </h1>
+
+            <p class="hero-description">
+              Build strong networking foundations with focused multiple-choice
+              quizzes. Practice core concepts across the OSI model, IP
+              addressing, transport protocols, and the web — complete with live
+              progress tracking and instant score summaries.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#categories">
+                Explore Categories
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a class="btn btn-secondary" href="#how-it-works">
+                How It Works
+              </a>
+            </div>
+          </div>
+
+          <!-- Visual preview of how a quiz question looks -->
+          <div class="hero-visual" aria-label="Sample quiz question preview">
+            <div class="preview-card">
+              <div class="preview-topbar">
+                <span class="preview-tag">OSI Model</span>
+                <span class="preview-counter">Question 2 of 5</span>
+              </div>
+
+              <div class="preview-progress" aria-hidden="true">
+                <div class="preview-progress-fill"></div>
+              </div>
+
+              <p class="preview-question">
+                Which layer of the OSI model is responsible for logical IP
+                addressing and routing packets?
+              </p>
+
+              <ul class="preview-options">
+                <li class="preview-option">
+                  <span class="preview-option-key">A</span>
+                  <span>Data Link Layer (Layer 2)</span>
+                </li>
+                <li class="preview-option is-selected">
+                  <span class="preview-option-key">B</span>
+                  <span>Network Layer (Layer 3)</span>
+                </li>
+                <li class="preview-option">
+                  <span class="preview-option-key">C</span>
+                  <span>Transport Layer (Layer 4)</span>
+                </li>
+                <li class="preview-option">
+                  <span class="preview-option-key">D</span>
+                  <span>Application Layer (Layer 7)</span>
+                </li>
+              </ul>
+
+              <div class="preview-footer">
+                <span>Interactive Quiz Preview</span>
+                <span class="preview-badge-mini">Instant Score &amp; Restart</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick highlights strip -->
+      <section class="highlights" aria-label="Application highlights">
+        <div class="container">
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <span class="highlight-value">05</span>
+              <span class="highlight-label">Core networking quiz categories</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">04</span>
+              <span class="highlight-label">Clear answer options per question</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">100%</span>
+              <span class="highlight-label">Live progress tracking as you go</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-value">&#8635;</span>
+              <span class="highlight-label">Final score summary &amp; restart</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz categories section (cards rendered dynamically by js/app.js) -->
+      <section class="categories-section" id="categories">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Quiz Categories</span>
+            <h2 class="section-title">Choose a Topic to Practice</h2>
+            <p class="section-subtitle">
+              Start with the fundamentals or jump straight into a specific
+              networking layer. Every category is designed to be approachable
+              and beginner-friendly.
+            </p>
+          </div>
+
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- Simple 3-step overview -->
+      <section class="how-section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">How It Works</span>
+            <h2 class="section-title">Learn Fast in Three Simple Steps</h2>
+            <p class="section-subtitle">
+              No accounts, no clutter, and no complicated setup — just focused
+              networking practice in your browser.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">STEP 01</span>
+              <h3 class="step-title">Pick a Category</h3>
+              <p class="step-description">
+                Choose from five essential topics including Networking
+                Fundamentals, OSI Model, IP Addressing, TCP and UDP, or DNS and
+                HTTP.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-number">STEP 02</span>
+              <h3 class="step-title">Answer &amp; Track Progress</h3>
+              <p class="step-description">
+                Work through multiple-choice questions with four options each
+                while watching your progress indicator advance with every
+                answer.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-number">STEP 03</span>
+              <h3 class="step-title">Check Score &amp; Restart</h3>
+              <p class="step-description">
+                See your final score as soon as you finish, then restart the
+                quiz or switch categories anytime to reinforce what you learned.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- Interactive quiz section (hidden until a category with questions starts) -->
+      <section
+        class="quiz-section"
+        id="quiz-section"
+        aria-label="Active quiz"
+        hidden
+      >
+        <div class="container">
+          <div class="quiz-shell">
+            <div class="quiz-topbar">
+              <button
+                class="quiz-back-link"
+                id="quiz-back-btn"
+                type="button"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Return to Categories
+              </button>
+
+              <div class="quiz-topbar-meta">
+                <div
+                  class="quiz-timer-pill"
+                  role="timer"
+                  aria-live="off"
+                  aria-label="Time spent on current question"
+                >
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                  <span class="quiz-timer-label">Question</span>
+                  <span class="quiz-timer-value" id="quiz-question-timer">
+                    00:00:00
+                  </span>
+                </div>
+
+                <span class="quiz-category-pill" id="quiz-category-name">
+                  Category
+                </span>
+              </div>
+            </div>
+
+            <article class="quiz-card" aria-live="polite">
+              <div class="quiz-progress-header">
+                <span class="quiz-progress-label" id="quiz-progress-label">
+                  Question 1 of 10
+                </span>
+                <span class="quiz-progress-percent" id="quiz-progress-percent">
+                  0% completed
+                </span>
+              </div>
+
+              <div
+                class="quiz-progress-track"
+                id="quiz-progress-track"
+                role="progressbar"
+                aria-label="Quiz completion progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+              </div>
+
+              <h2 class="quiz-question-text" id="quiz-question-text"></h2>
+
+              <div class="quiz-options" id="quiz-options"></div>
+
+              <!-- Inline notice shown if user clicks Finish Quiz with skipped questions -->
+              <div
+                class="quiz-submit-warning"
+                id="quiz-submit-warning"
+                role="alert"
+                hidden
+              >
+                <div class="quiz-submit-warning-content">
+                  <p
+                    class="quiz-submit-warning-title"
+                    id="quiz-submit-warning-title"
+                  >
+                    Some questions are unanswered
+                  </p>
+                  <p
+                    class="quiz-submit-warning-text"
+                    id="quiz-submit-warning-text"
+                  ></p>
+                </div>
+                <div class="quiz-submit-warning-actions">
+                  <button
+                    class="btn btn-secondary btn-sm"
+                    id="go-unanswered-btn"
+                    type="button"
+                  >
+                    Review Unanswered
+                  </button>
+                  <button
+                    class="btn btn-primary btn-sm"
+                    id="confirm-submit-btn"
+                    type="button"
+                  >
+                    Submit Anyway
+                  </button>
+                </div>
+              </div>
+
+              <div class="quiz-footer">
+                <p class="quiz-answered-count" id="quiz-answered-count">
+                  0 of 10 answered
+                </p>
+                <div class="quiz-nav-buttons">
+                  <button
+                    class="btn btn-secondary quiz-prev-btn"
+                    id="prev-question-btn"
+                    type="button"
+                    disabled
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    Previous
+                  </button>
+                  <button
+                    class="btn btn-primary quiz-next-btn"
+                    id="next-question-btn"
+                    type="button"
+                  >
+                    Next question
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz completion screen (hidden until the final question is finished) -->
+      <section
+        class="results-section"
+        id="results-section"
+        aria-label="Quiz completion"
+        hidden
+      >
+        <div class="container">
+          <div class="results-shell">
+            <article class="results-card">
+              <div class="results-icon" aria-hidden="true">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+
+              <span class="results-category" id="results-category">
+                Category
+              </span>
+              <h2 class="results-title" id="results-title">Quiz Completed!</h2>
+              <p class="results-message" id="results-message"></p>
+
+              <div class="results-progress-box">
+                <div class="results-progress-top">
+                  <span
+                    class="results-progress-label"
+                    id="results-progress-label"
+                  >
+                    10 of 10 answered
+                  </span>
+                  <span
+                    class="results-progress-percent"
+                    id="results-progress-percent"
+                  >
+                    100% completed
+                  </span>
+                </div>
+                <div class="results-progress-track" aria-hidden="true">
+                  <div
+                    class="results-progress-fill"
+                    id="results-progress-fill"
+                  ></div>
+                </div>
+                <div class="results-duration">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                  </svg>
+                  <span class="results-duration-label">Total Duration</span>
+                  <span
+                    class="results-duration-value"
+                    id="results-total-duration"
+                  >
+                    00:00:00
+                  </span>
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button
+                  class="btn btn-primary"
+                  id="restart-quiz-btn"
+                  type="button"
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  Restart Quiz
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="return-categories-btn"
+                  type="button"
+                >
+                  Return to Categories
+                </button>
+              </div>
+            </article>
+
+            <!-- Detailed question-by-question review revealed after quiz completion -->
+            <section
+              class="quiz-review"
+              id="quiz-review"
+              aria-label="Quiz review"
+            >
+              <div class="quiz-review-header">
+                <span class="section-eyebrow">Quiz Review</span>
+                <h3 class="quiz-review-title">Review Your Answers</h3>
+                <p class="quiz-review-subtitle">
+                  Check each question below to compare your choice with the
+                  correct answer and read the explanation.
+                </p>
+              </div>
+
+              <div class="quiz-review-list" id="quiz-review-list"></div>
+
+              <div class="quiz-review-footer">
+                <button
+                  class="btn btn-primary"
+                  id="restart-quiz-bottom-btn"
+                  type="button"
+                >
+                  Restart Quiz
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="return-categories-bottom-btn"
+                  type="button"
+                >
+                  Return to Categories
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal site footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          &copy; <span id="current-year">2026</span> NetQuiz &mdash; Built with
+          HTML, CSS, and Vanilla JavaScript.
+        </p>
+        <div class="footer-links">
+          <a href="#home">Back to Top</a>
+          <a href="#categories">Categories</a>
+          <a href="#how-it-works">How It Works</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Non-blocking notification toast -->
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div class="toast-icon" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <div class="toast-content">
+        <p class="toast-title" id="toast-title">Category selected</p>
+        <p class="toast-message" id="toast-message"></p>
+      </div>
+      <button
+        class="toast-close"
+        id="toast-close"
+        type="button"
+        aria-label="Dismiss notification"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scripts loaded with defer so HTML renders first; data loads before app logic -->
+    <script src="js/categories.js" defer></script>
+    <script src="js/questions.js" defer></script>
+    <script src="js/quiz.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+/*
+ * Design tokens for the NetQuiz Web Application.
+ * Light educational SaaS theme using a crisp white and soft-orange palette.
+ * Centralizing colors, typography, spacing, shadows, and transitions here
+ * keeps the visual style consistent across the entire app.
+ */
+
+:root {
+  /* Core surfaces */
+  --bg-primary: #ffffff;
+  --bg-secondary: #fffaf5;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #fffaf5;
+  --bg-elevated: #ffffff;
+
+  /* Borders */
+  --border-subtle: #f1e6da;
+  --border-strong: #e5d2bf;
+
+  /* Text hierarchy */
+  --text-primary: #252525;
+  --text-secondary: #737373;
+  --text-muted: #8c8279;
+
+  /* Primary soft-orange brand palette */
+  --accent-primary: #f4a261;
+  --accent-primary-hover: #ec9049;
+  --accent-primary-text: #bd611d;
+  --accent-light: #fff0df;
+  --accent-light-hover: #ffe5c7;
+  --text-on-accent: #252525;
+
+  /* Cohesive category accent colors (harmonized for light backgrounds) */
+  --accent-orange: #c26520;
+  --accent-orange-border: #f4a261;
+  --accent-orange-soft: #fff0df;
+
+  --accent-terracotta: #b55a3b;
+  --accent-terracotta-border: #e89b7c;
+  --accent-terracotta-soft: #fdeee7;
+
+  --accent-sage: #2f7a58;
+  --accent-sage-border: #6cb895;
+  --accent-sage-soft: #eaf6f0;
+
+  --accent-honey: #9f6714;
+  --accent-honey-border: #e9b55c;
+  --accent-honey-soft: #fef4e3;
+
+  --accent-slate: #35699e;
+  --accent-slate-border: #7ca8d6;
+  --accent-slate-soft: #edf4fc;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #f4a261 0%, #f7b77e 100%);
+  --gradient-progress: linear-gradient(90deg, #f4a261 0%, #ea8c42 100%);
+  --gradient-hero-text: linear-gradient(120deg, #d9772c 0%, #f4a261 58%, #e07b39 100%);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout */
+  --container-max: 1180px;
+  --header-height: 74px;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Border radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Soft, warm elevation shadows */
+  --shadow-sm: 0 2px 10px rgba(37, 37, 37, 0.04), 0 1px 2px rgba(244, 162, 97, 0.06);
+  --shadow-md: 0 14px 36px rgba(37, 37, 37, 0.07), 0 4px 12px rgba(244, 162, 97, 0.08);
+  --shadow-hover: 0 18px 40px rgba(37, 37, 37, 0.09), 0 6px 18px rgba(244, 162, 97, 0.16);
+  --shadow-glow: 0 10px 26px rgba(244, 162, 97, 0.3);
+
+  /* Transitions */
+  --transition-fast: 160ms ease;
+  --transition-base: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
