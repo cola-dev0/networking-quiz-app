@@ -118,4 +118,132 @@ const QUIZ_QUESTIONS = {
         "A firewall acts as a security barrier that inspects incoming and outgoing network traffic, allowing safe traffic through and blocking unauthorized access.",
     },
   ],
+
+  "osi-model": [
+    {
+      question:
+        "What is the main purpose of the OSI (Open Systems Interconnection) model in computer networking?",
+      options: [
+        "To replace IP addresses with hardware addresses on the internet",
+        "To provide a standard framework that breaks network communication into seven logical layers",
+        "To manufacture identical network cables and routers worldwide",
+        "To encrypt all web traffic automatically between browsers and servers",
+      ],
+      correctIndex: 1,
+      explanation:
+        "The OSI model divides network communication into seven standardized layers so vendors, engineers, and learners can design interoperable systems, understand how data moves, and troubleshoot problems one layer at a time.",
+    },
+    {
+      question:
+        "Which sequence correctly lists the seven OSI model layers from Layer 1 (bottom) to Layer 7 (top)?",
+      options: [
+        "Physical, Network, Data Link, Transport, Session, Presentation, Application",
+        "Physical, Data Link, Transport, Network, Presentation, Session, Application",
+        "Physical, Data Link, Network, Transport, Session, Presentation, Application",
+        "Data Link, Physical, Network, Transport, Session, Application, Presentation",
+      ],
+      correctIndex: 2,
+      explanation:
+        "From bottom to top (Layers 1 to 7), the OSI layers are Physical, Data Link, Network, Transport, Session, Presentation, and Application. A popular memory aid is: \"Please Do Not Throw Sausage Pizza Away.\"",
+    },
+    {
+      question:
+        "Which OSI layer interacts directly with end-user software protocols such as HTTP, DNS, and SMTP?",
+      options: [
+        "Application Layer (Layer 7)",
+        "Presentation Layer (Layer 6)",
+        "Transport Layer (Layer 4)",
+        "Network Layer (Layer 3)",
+      ],
+      correctIndex: 0,
+      explanation:
+        "The Application Layer (Layer 7) is closest to the user and provides network services directly to applications like web browsers and email clients through protocols such as HTTP, DNS, and SMTP.",
+    },
+    {
+      question:
+        "Which OSI layer is responsible for logical addressing (such as IP addresses) and routing packets across different networks?",
+      options: [
+        "Physical Layer (Layer 1)",
+        "Data Link Layer (Layer 2)",
+        "Transport Layer (Layer 4)",
+        "Network Layer (Layer 3)",
+      ],
+      correctIndex: 3,
+      explanation:
+        "The Network Layer (Layer 3) handles logical IP addressing and path selection across interconnected networks. Routers operate primarily at this layer to forward packets toward their destination network.",
+    },
+    {
+      question:
+        "At which OSI layer do MAC addresses and standard Ethernet switches operate to deliver frames within a local network?",
+      options: [
+        "Physical Layer (Layer 1)",
+        "Data Link Layer (Layer 2)",
+        "Network Layer (Layer 3)",
+        "Session Layer (Layer 5)",
+      ],
+      correctIndex: 1,
+      explanation:
+        "The Data Link Layer (Layer 2) handles node-to-node delivery on the same local link using MAC addresses. Ethernet switches inspect Layer 2 frames and forward them out the appropriate port.",
+    },
+    {
+      question:
+        "Which of the following is a primary responsibility of the Transport Layer (Layer 4)?",
+      options: [
+        "Converting binary bits into electrical signals or light pulses",
+        "Assigning physical MAC addresses to network interface cards",
+        "Providing end-to-end communication using port numbers, segmentation, and optional reliability",
+        "Formatting text characters and compressing images for display",
+      ],
+      correctIndex: 2,
+      explanation:
+        "The Transport Layer (Layer 4) manages end-to-end delivery between applications using port numbers (via protocols like TCP and UDP), splits data into segments, and provides error recovery and flow control when using TCP.",
+    },
+    {
+      question:
+        "What is the correct Protocol Data Unit (PDU) name used at the Data Link Layer (Layer 2)?",
+      options: ["Frame", "Packet", "Segment", "Bit"],
+      correctIndex: 0,
+      explanation:
+        "Each lower OSI layer has a standard PDU name: Data at Layers 7–5, Segment (TCP) or Datagram (UDP) at Layer 4, Packet at Layer 3, Frame at Layer 2, and Bit at Layer 1.",
+    },
+    {
+      question:
+        "What happens during encapsulation as data travels down the OSI model on the sending device?",
+      options: [
+        "Each layer removes its header and sends raw data directly to the cable",
+        "Data is converted straight from Layer 7 to Layer 1 without added metadata",
+        "The receiving computer encrypts the frame before reading the IP address",
+        "Each layer wraps the data from the layer above with its own header (and Layer 2 also adds a trailer)",
+      ],
+      correctIndex: 3,
+      explanation:
+        "Encapsulation adds layer-specific control information (headers, plus a trailer at Layer 2) as data moves down from Layer 7 to Layer 1. Decapsulation reverses the process at the destination, stripping headers off on the way back up.",
+    },
+    {
+      question:
+        "How do the Session Layer (Layer 5) and Presentation Layer (Layer 6) differ in responsibility?",
+      options: [
+        "Session routes packets between LANs, while Presentation connects cables to ports",
+        "Session manages communication dialogs between devices, while Presentation handles data formatting, encryption, and compression",
+        "Session assigns IP addresses, while Presentation assigns MAC addresses",
+        "Session checks Ethernet frame errors, while Presentation delivers email messages",
+      ],
+      correctIndex: 1,
+      explanation:
+        "The Session Layer (Layer 5) opens, maintains, and terminates communication sessions between applications. The Presentation Layer (Layer 6) translates, compresses, and encrypts or decrypts data so both sides can interpret it properly.",
+    },
+    {
+      question:
+        "A user reports they have no internet connection. You check the back of their computer and discover the Ethernet cable is unplugged. Which OSI layer does this problem belong to?",
+      options: [
+        "Network Layer (Layer 3)",
+        "Data Link Layer (Layer 2)",
+        "Physical Layer (Layer 1)",
+        "Application Layer (Layer 7)",
+      ],
+      correctIndex: 2,
+      explanation:
+        "Unplugged cables, damaged connectors, dead switch ports, and loss of signal are all Physical Layer (Layer 1) issues. Checking Layer 1 first is a classic troubleshooting habit because higher layers cannot work without a physical link.",
+    },
+  ],
 };
